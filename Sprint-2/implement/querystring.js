@@ -6,7 +6,9 @@ function parseQueryString(queryString) {
   const keyValuePairs = queryString.split("&");
 
   for (const pair of keyValuePairs) {
-    const [key, value] = pair.split("=");
+    const equalSignIndex = pair.indexOf("=");
+    const key = pair.slice(0, equalSignIndex);
+    const value = pair.slice(equalSignIndex + 1);
     queryParams[key] = value;
   }
 
