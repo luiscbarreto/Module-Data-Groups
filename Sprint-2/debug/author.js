@@ -3,6 +3,8 @@
 // This program attempts to log out all the property values in the object.
 // But it isn't working. Explain why first and then fix the problem
 
+// It isn't working because it's trying to iterate over an object.
+
 const author = {
   firstName: "Zadie",
   lastName: "Smith",
@@ -11,6 +13,6 @@ const author = {
   alive: true,
 };
 
-for (const value of author) {
+for (const value of Object.values(author)) {
   console.log(value);
 }
